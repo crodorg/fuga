@@ -1,0 +1,252 @@
+# fuga config — copy to ~/.config/fuga/config.toml and edit.
+# Every section is optional; missing values fall back to the defaults shown.
+
+[mpd]
+host = "localhost"
+port = 6600
+# password = "hunter2"
+# Filesystem root for the MPD library (mirrors mpd.conf's `music_directory`).
+# Used by the sidecar-art fallback (cover.jpg / folder.jpg in a track's
+# parent dir) when MPD's albumart/readpicture returns nothing.
+# music_directory = "/home/you/music"
+
+[ui]
+thumb_mode = "kitty"             # kitty | sixel | halfblocks | off  (sixel: now-playing art only, no row thumbs)
+# T cycles through this list. Default = ["kitty","off"] for one-press
+# toggle. Add "sixel" or "halfblocks" if you want to flip into them too.
+thumb_cycle = ["kitty", "off"]
+thumb_cells = 2                  # cells per inline thumbnail (2 = ~32px square)
+fps_cap = 30                     # render-rate ceiling
+# Now-playing album-art panel size. Each value is a percentage of the
+# available space along that axis. Vertical 100% = panel top edge flush
+# against the tab bar's bottom border. Horizontal 100% = panel runs from
+# the bottom-bar's 24-cell text margin to the right edge of the terminal.
+# Aspect of the cover is always preserved — whichever axis hits its
+# percentage first constrains the other.
+# Clamped to [20, 100] / [15, 100]. Sane on terminals from 80x24 upward.
+art_height_pct = 70
+art_width_pct  = 40
+# The `e` key (and clicking the cover) cycles three art layouts:
+#   expanded  → big cover bottom-right, protruding into the list
+#   collapsed → cover shrunk to the bottom-bar height, no overlay
+#   sidebar   → now-playing becomes a full-height right column (status over
+#               cover) and the list is a clean full-height rectangle;
+#               art_width_pct sets the column width, art_height_pct is unused
+# The choice persists across runs in state.json. `art_collapsed = true` below
+# only sets the FIRST-run default (until you cycle once).
+# art_collapsed = false
+# Restore the queue, volume, shuffle/repeat, source mode and tab from the
+# last run. Nothing auto-plays: press Space to start the current track.
+restore_session = true
+
+tab_alignment       = "center"    # center | left | right
+multi_source_layout = "grouped"   # grouped | interleaved_dedupe | interleaved
+radio_split         = true        # true (default) → separate Radio + SomaFM tabs; false → merged Stations tab
+# Header bar on the body box's top border, labelling the track columns.
+# Labels adapt per source: Artist/Song/Album/Time for music, Podcast/Time
+# for podcasts, Artist/Song/Time for YouTube, Artist/Radio/Genre/Time for
+# SomaFM, a single Radio column for internet radio. Views with no track
+# columns (albums, artists, playlists, search) skip it.
+column_headers      = true        # false → bare top border
+# With inline thumbnails on, each row is 2 cells tall. When true, column
+# text (artist / song / album, and album/artist names) wraps across both
+# rows so long titles stay fully readable; when false it truncates to one
+# line with `…`. No effect when thumbnails are off (rows are 1 cell).
+wrap_columns        = true        # false → single-line, truncated
+
+# Per-source tab list. `t` cycles the active source and the tab bar
+# swaps to that source's list. Map keys are source schemes; values are
+# ordered tab ids. Omit a source to use its hard-coded default.
+# Recognized tab ids: queue, directories, albums, artists, playlists,
+# stations, radio, somafm, spotify, podcasts, youtube, history, search.
+# Unknown ids are skipped with a warning.
+#
+# Key order matters: the FIRST registered source listed here becomes
+# the startup source mode. Put `spotify = [...]` before `local = [...]`
+# and fuga launches in Spotify mode.
+#
+# NOTE: [ui.tabs] is a TOML sub-table — keep it the LAST block in [ui].
+# Flat [ui] keys placed below it would be parsed as children of
+# [ui.tabs] and fail to deserialize.
+# [ui.tabs]
+# local   = ["directories", "albums", "playlists", "history", "queue", "search"]
+# spotify = ["spotify", "albums", "artists", "playlists", "podcasts", "queue", "search"]
+# youtube = ["youtube", "queue", "search"]
+# radio   = ["stations", "queue"]
+# somafm  = ["stations", "queue"]
+
+# Color theme. `name` selects a built-in preset; `[theme.colors]` lets you
+# override individual tokens with hex (#RRGGBB) or named ANSI colors.
+[theme]
+name = "default"                 # default | dracula | nord | gruvbox
+
+# [theme.colors]
+# accent       = "#bd93f9"
+# selection_bg = "#44475a"
+# header       = "yellow"
+# progress     = "#50fa7b"
+
+[somafm]
+enabled = true
+cache_ttl_hours = 6              # channels.json cache lifetime
+
+[spotify]
+enabled = false                  # set true after `fuga --spotify-auth`
+client_id = ""                   # from developer.spotify.com/dashboard
+device_name = "fuga"             # shows up as Spotify Connect device
+# Stream quality. Recognized values:
+#   "low"      → OGG 96 kbps
+#   "normal"   → OGG 160 kbps
+#   "high"     → OGG 320 kbps
+#   "lossless" / "flac" / "hifi" → falls back to OGG 320 kbps
+#                                   (librespot 0.8 has no HiFi decoder yet —
+#                                    fuga logs a warn at startup so you know)
+# Default is "lossless" so users with HiFi tier get the highest currently
+# supported stream automatically. Legacy numeric values ("96", "160", "320")
+# still parse via `bitrate = ...`.
+quality = "lossless"
+volume_normalisation = true
+redirect_port = 8888             # OAuth PKCE callback port
+
+# YouTube (v0.2.0). Disabled by default. Requires `yt-dlp` installed
+# on PATH (or set yt_dlp_bin to an absolute path). fuga shells out — it
+# never speaks to YouTube directly. See README "Legal / acknowledgments"
+# for ToS notes; the v0.2 scope is search + play + seek + local
+# bookmarking + download to disk.
+[youtube]
+enabled = false
+yt_dlp_bin = "yt-dlp"
+# Where yt-dlp writes downloaded audio. Omit to fall back to
+# [mpd] music_directory, then XDG Downloads, then ~/Downloads.
+# download_dir = "~/Music/youtube"
+
+# Lifecycle hooks — shell commands invoked on key events. Each receives state
+# via FUGA_* environment variables:
+#   on_track_change : FUGA_URI, FUGA_SOURCE, FUGA_TITLE, FUGA_ARTIST, FUGA_ALBUM
+#   on_source_switch: FUGA_SOURCE_FROM, FUGA_SOURCE_TO
+#   on_startup      : (no env)
+[hooks]
+# on_track_change  = "notify-send 'Now playing' \"$FUGA_TITLE — $FUGA_ARTIST\""
+# on_source_switch = "logger fuga: $FUGA_SOURCE_FROM -> $FUGA_SOURCE_TO"
+# on_startup       = "echo started >> ~/.cache/fuga/runs.log"
+
+# Optional XDG overrides — leave blank to use ~/.cache/fuga, ~/.local/share/fuga
+[paths]
+# cache_dir = "/path/to/cache"
+# data_dir  = "/path/to/data"
+
+# Internet-radio stations. Repeat the [[radio]] block per station.
+# [[radio]]
+# name    = "Radio Paradise"
+# url     = "https://stream.radioparadise.com/aac-320"
+# art_url = "https://radioparadise.com/graphics/logo-rp.png"
+
+# -----------------------------------------------------------------------------
+# Keybindings
+#
+# Global keys: action_name = "key". Modifier prefixes "C-" ctrl, "S-" shift,
+# "A-" alt. Special names: Enter, Esc, Tab, BackTab, Space, Backspace,
+# Up/Down/Left/Right, PageUp/PageDown, Home, End, Delete. Single-character keys
+# are written as themselves: "j", "+", "/". Capital letters imply shift.
+# Built-in extras (a user binding on the same key wins): arrows, PageUp/Down,
+# Home = top, End = bottom, "=" = vol_up, C-c = quit.
+#
+# Every default is listed below as an explicit binding — change a value to
+# rebind, or comment out the line to fall back to the compile-time default.
+#
+# Available actions:
+#   Navigation:   quit, down, up, page_down, page_up, top, bottom,
+#                 next_tab, next_tab_alt, prev_tab, prev_tab_alt,
+#                 tab_1..tab_9 (or tab:N for arbitrary)
+#   View/search:  activate, activate_alt, enqueue, back, back_alt,
+#                 focus_search, focus_command, filter_in_page, refresh,
+#                 open_sort, jump_roots
+#   Playback:     play_pause, next_track, prev_track, stop, seek_back,
+#                 seek_forward, vol_up, vol_down, toggle_shuffle,
+#                 cycle_repeat
+#   Library:      toggle_like, follow_playing, clear_queue,
+#                 remove_from_queue, queue_move_up, queue_move_down,
+#                 undo_queue, expand_art, open_action_menu,
+#                 toggle_pin, download_hovered, toggle_art_size
+#   Sources/UI:   cycle_source, toggle_thumb, toggle_lyrics, open_devices,
+#                 toggle_help,
+#                 source_jump:<scheme>      # e.g. source_jump:spotify
+# -----------------------------------------------------------------------------
+
+[keybindings.global]
+# Navigation
+quit              = "q"
+down              = "j"
+up                = "k"
+page_down         = "C-d"
+page_up           = "C-u"
+bottom            = "G"
+next_tab          = "Tab"
+prev_tab          = "BackTab"
+next_tab_alt      = "C-n"
+prev_tab_alt      = "C-p"
+tab_1             = "1"
+tab_2             = "2"
+tab_3             = "3"
+tab_4             = "4"
+tab_5             = "5"
+tab_6             = "6"
+tab_7             = "7"
+tab_8             = "8"
+tab_9             = "9"
+
+# View / search
+activate          = "Enter"
+activate_alt      = "l"
+enqueue           = "a"
+back              = "Esc"
+back_alt          = "h"
+focus_search      = "s"
+focus_command     = ":"
+filter_in_page    = "/"
+refresh           = "r"
+open_sort         = "o"
+
+# Playback
+play_pause        = "Space"
+next_track        = "n"
+prev_track        = "p"
+stop              = "S"
+seek_back         = "H"
+seek_forward      = "L"
+vol_up            = "+"
+vol_down          = "-"
+toggle_shuffle    = "z"
+cycle_repeat      = "x"
+
+# Library / queue
+toggle_like       = "F"
+follow_playing    = "f"
+clear_queue       = "C"
+remove_from_queue = "D"
+queue_move_up     = "K"
+queue_move_down   = "J"
+undo_queue        = "u"
+expand_art        = "v"
+open_action_menu  = "m"
+toggle_pin        = "P"
+download_hovered  = "d"
+toggle_art_size   = "e"
+
+# Sources / UI
+cycle_source      = "t"
+toggle_thumb      = "T"
+toggle_lyrics     = "B"
+toggle_help       = "?"
+# open_devices    = "d"       # Spotify Connect device picker — unbound by default
+
+# Leader chords — pressing the leader key opens a which-key popup listing the
+# continuations. `g` is the default leader; add new leaders with their own
+# [keybindings.leaders.<key>] tables.
+[keybindings.leaders.g]
+g = { label = "top",     action = "top" }
+l = { label = "Local",   action = "source_jump:local" }
+s = { label = "Spotify", action = "source_jump:spotify" }
+r = { label = "Radio",   action = "source_jump:radio" }
+f = { label = "SomaFM",  action = "source_jump:somafm" }
+y = { label = "YouTube", action = "source_jump:youtube" }

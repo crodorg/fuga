@@ -1,0 +1,10 @@
+/target
+/fuga-v*-linux-*
+/fuga-v*-linux-*.sha256
+*.local.json
+*.local.toml
+dist/
+docs/demo.mp4
+.checkgate
+mutants.out/
+mutants.out.old/

@@ -1,0 +1,48 @@
+{
+  "href": "https://api.spotify.com/v1/shows/7IeV4LSvcdrtdqn4K2FLe4/episodes?offset=0&limit=50&market=from_token",
+  "items": [
+    {
+      "description": "d",
+      "duration_ms": 10579,
+      "explicit": false,
+      "external_urls": {
+        "spotify": "https://open.spotify.com/episode/6tfdzh7atAm33cxqF2odsQ"
+      },
+      "href": "https://api.spotify.com/v1/chapters/6tfdzh7atAm33cxqF2odsQ",
+      "html_description": "<p>d</p>",
+      "id": "6tfdzh7atAm33cxqF2odsQ",
+      "images": [
+        {
+          "height": 640,
+          "url": "https://i.scdn.co/image/ab676663000022a8c4c14c895551e4d40793708d",
+          "width": 640
+        },
+        {
+          "height": 300,
+          "url": "https://i.scdn.co/image/ab6766630000db5bc4c14c895551e4d40793708d",
+          "width": 300
+        },
+        {
+          "height": 64,
+          "url": "https://i.scdn.co/image/ab6766630000703bc4c14c895551e4d40793708d",
+          "width": 64
+        }
+      ],
+      "is_externally_hosted": false,
+      "is_playable": true,
+      "languages": [
+        ""
+      ],
+      "name": "Opening Credits",
+      "release_date": "2024-06-11",
+      "release_date_precision": "day",
+      "type": "chapter",
+      "uri": "spotify:episode:6tfdzh7atAm33cxqF2odsQ"
+    }
+  ],
+  "limit": 50,
+  "next": null,
+  "offset": 0,
+  "previous": null,
+  "total": 1
+}

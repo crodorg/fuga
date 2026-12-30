@@ -1,0 +1,113 @@
+{
+  "href": "https://api.spotify.com/v1/me/albums?offset=0&limit=50",
+  "limit": 50,
+  "next": null,
+  "offset": 0,
+  "previous": null,
+  "total": 1,
+  "items": [
+    {
+      "added_at": "2026-06-22T15:12:05Z",
+      "album": {
+        "album_type": "album",
+        "total_tracks": 12,
+        "available_markets": [
+          "AR"
+        ],
+        "external_urls": {
+          "spotify": "https://open.spotify.com/album/3oJiSZ1Ie8WNPs8hfj5ejV"
+        },
+        "href": "https://api.spotify.com/v1/albums/3oJiSZ1Ie8WNPs8hfj5ejV",
+        "id": "3oJiSZ1Ie8WNPs8hfj5ejV",
+        "images": [
+          {
+            "url": "https://i.scdn.co/image/ab67616d0000b273633e73e7358e5d09f7e513f7",
+            "height": 640,
+            "width": 640
+          },
+          {
+            "url": "https://i.scdn.co/image/ab67616d00001e02633e73e7358e5d09f7e513f7",
+            "height": 300,
+            "width": 300
+          },
+          {
+            "url": "https://i.scdn.co/image/ab67616d00004851633e73e7358e5d09f7e513f7",
+            "height": 64,
+            "width": 64
+          }
+        ],
+        "name": "Canción de Alerta",
+        "release_date": "1998-06-09",
+        "release_date_precision": "day",
+        "type": "album",
+        "uri": "spotify:album:3oJiSZ1Ie8WNPs8hfj5ejV",
+        "artists": [
+          {
+            "external_urls": {
+              "spotify": "https://open.spotify.com/artist/65HuWBUC1d8ty1q6J42Nfi"
+            },
+            "href": "https://api.spotify.com/v1/artists/65HuWBUC1d8ty1q6J42Nfi",
+            "id": "65HuWBUC1d8ty1q6J42Nfi",
+            "name": "Cultura Profética",
+            "type": "artist",
+            "uri": "spotify:artist:65HuWBUC1d8ty1q6J42Nfi"
+          }
+        ],
+        "tracks": {
+          "href": "https://api.spotify.com/v1/albums/3oJiSZ1Ie8WNPs8hfj5ejV/tracks?offset=0&limit=50",
+          "limit": 50,
+          "next": null,
+          "offset": 0,
+          "previous": null,
+          "total": 1,
+          "items": [
+            {
+              "artists": [
+                {
+                  "external_urls": {
+                    "spotify": "https://open.spotify.com/artist/65HuWBUC1d8ty1q6J42Nfi"
+                  },
+                  "href": "https://api.spotify.com/v1/artists/65HuWBUC1d8ty1q6J42Nfi",
+                  "id": "65HuWBUC1d8ty1q6J42Nfi",
+                  "name": "Cultura Profética",
+                  "type": "artist",
+                  "uri": "spotify:artist:65HuWBUC1d8ty1q6J42Nfi"
+                }
+              ],
+              "disc_number": 1,
+              "duration_ms": 71333,
+              "explicit": false,
+              "external_urls": {
+                "spotify": "https://open.spotify.com/track/1K2u2o1EgI22ynMxS33EQk"
+              },
+              "href": "https://api.spotify.com/v1/tracks/1K2u2o1EgI22ynMxS33EQk",
+              "id": "1K2u2o1EgI22ynMxS33EQk",
+              "available_markets": [
+                "AR"
+              ],
+              "name": "Enyoyando",
+              "track_number": 1,
+              "type": "track",
+              "uri": "spotify:track:1K2u2o1EgI22ynMxS33EQk",
+              "is_local": false
+            }
+          ]
+        },
+        "copyrights": [
+          {
+            "text": "(C) 1998 Sobrevolando, LLC. Dist by Rimas Entertainment LLC.",
+            "type": "C"
+          },
+          {
+            "text": "(P) 1998 Sobre Volando, LLC. Dist by Rimas Entertaiment LLC.",
+            "type": "P"
+          }
+        ],
+        "external_ids": {
+          "upc": "199066777763"
+        },
+        "label": "Rimas Entertainment LLC."
+      }
+    }
+  ]
+}
